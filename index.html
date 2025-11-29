@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ぴこぴこアニメーションデモ</title>
+    <style>
+        body {
+            /* 確認用のシンプルな背景 */
+            background-color: #f0f0f0; 
+            height: 100vh;
+            margin: 0;
+            overflow: hidden; /* 画面外の要素を非表示にしてスクロールバーを防ぐ */
+            position: relative;
+        }
+
+        .floating-object {
+            width: 80px; /* 画像のサイズを小さく設定 */
+            height: 80px;
+            position: absolute; /* 絶対位置で配置 */
+            top: 50px; /* 画面上部から50pxの位置に配置 */
+            left: 10%; /* 初期位置 */
+            
+            /* 画像ファイルを背景に設定 */
+            background-image: url('画像 15.jpg'); 
+            background-size: contain; /* 領域内に収まるように調整 */
+            background-repeat: no-repeat;
+            background-position: center;
+            
+            /* アニメーションの適用 */
+            animation: 
+                move-x 10s infinite alternate linear, /* 左右の動き */
+                move-y 15s infinite alternate ease-in-out; /* 上下の動き（浮遊感） */
+        }
+
+        /* -------------------- */
+        /* CSSキーフレームの定義 */
+        /* -------------------- */
+
+        /* 左右の動き (画面端から端まで) */
+        @keyframes move-x {
+            0% { left: 5%; transform: rotate(-5deg); } /* 左端、少し傾ける */
+            100% { left: 85%; transform: rotate(5deg); } /* 右端、少し傾ける */
+        }
+
+        /* 上下の動き (ぴこぴこ、浮遊感) */
+        @keyframes move-y {
+            0% { top: 50px; }
+            50% { top: 80px; } /* 少し下に移動 */
+            100% { top: 50px; }
+        }
+
+        /* 複数のオブジェクトを動かす場合は、このクラスをコピーして left や animation-delay を変える */
+        .floating-object-2 {
+            width: 60px; 
+            height: 60px;
+            position: absolute;
+            top: 150px; 
+            left: 70%; 
+            background-image: url('画像 15.jpg'); 
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: center;
+
+            /* アニメーションの速度と開始時間を変えてランダム感を出す */
+            animation: 
+                move-x 8s infinite alternate-reverse linear, /* 逆方向に動かす */
+                move-y 12s infinite alternate ease-in-out;
+            animation-delay: 2s; /* 2秒遅れて開始 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-object"></div>
+    
+    <div class="floating-object-2"></div>
+
+</body>
+</html>
